@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: forge --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "forge";
+  default: true;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: oklch(18% 0.017 260);
+  --color-base-200: oklch(15% 0.016 260);
+  --color-base-300: oklch(12% 0.015 260);
+  --color-base-content: oklch(92% 0.012 260);
+  --color-primary: oklch(72% 0.16 218);
+  --color-primary-content: oklch(15% 0.02 218);
+  --color-secondary: oklch(74% 0.17 300);
+  --color-secondary-content: oklch(15% 0.02 300);
+  --color-accent: oklch(78% 0.16 95);
+  --color-accent-content: oklch(15% 0.02 95);
+  --color-neutral: oklch(24% 0.02 260);
+  --color-neutral-content: oklch(92% 0.012 260);
+  --color-info: oklch(72% 0.13 220);
+  --color-info-content: oklch(15% 0.02 220);
+  --color-success: oklch(74% 0.15 155);
+  --color-success-content: oklch(15% 0.03 155);
+  --color-warning: oklch(80% 0.15 80);
+  --color-warning-content: oklch(15% 0.03 80);
+  --color-error: oklch(68% 0.19 25);
+  --color-error-content: oklch(15% 0.02 25);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 15% 0%, oklch(72% 0.16 218 / 0.08), transparent 40%),
+    radial-gradient(circle at 85% 15%, oklch(74% 0.17 300 / 0.06), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono, code, pre {
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(40% 0.02 260);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(50% 0.02 260);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in { animation: none; }
+}
